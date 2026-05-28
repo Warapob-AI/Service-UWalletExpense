@@ -10,6 +10,12 @@ import { UWEAuthAhRoleIdController } from './enterprise/controller/UWEAuth/UWEAu
 import { UWEAuthAhRoleIdService } from './enterprise/service/UWEAuth/UWEAuthAhRoleId.service';
 import { UWEAuthAhRoleIdEntity } from './enterprise/entity/UWEAuth/UWEAuthAhRoleId.entity';
 import { UWETableEntity } from './enterprise/entity/UWETable/UWETable.entity';
+import { UWEExpDebtManagementEntity } from './enterprise/entity/UWEExpense/UWEExpenseExpDebtManagement.entity';
+import { UWEExpDebtManagementController } from './enterprise/controller/UWEExpense/UWEExpenseExpDebtManagement.controller';
+import { UWEExpDebtManagementService } from './enterprise/service/UWEExpense/UWEExpenseExpDebtManagement.service';
+import { UWEExpDebtPeriodManagementEntity } from './enterprise/entity/UWEExpense/UWEExpenseExpDebtPeriodManagement.entity';
+import { UWEExpDebtPeriodManagementController } from './enterprise/controller/UWEExpense/UWEExpenseExpDebtPeriodManagement.controller';
+import { UWEExpDebtPeriodManagementService } from './enterprise/service/UWEExpense/UWEExpenseExpDebtPeriodManagement.service';
 
 @Module({
   imports: [
@@ -24,6 +30,8 @@ import { UWETableEntity } from './enterprise/entity/UWETable/UWETable.entity';
       entities: [
         UWEAuthAhUserIdEntity,
         UWEAuthAhRoleIdEntity,
+				UWEExpDebtManagementEntity,
+				UWEExpDebtPeriodManagementEntity,
         UWETableEntity,
       ],
       synchronize: false,
@@ -31,24 +39,32 @@ import { UWETableEntity } from './enterprise/entity/UWETable/UWETable.entity';
     TypeOrmModule.forFeature([
       UWEAuthAhUserIdEntity,
       UWEAuthAhRoleIdEntity,
+			UWEExpDebtManagementEntity,
+			UWEExpDebtPeriodManagementEntity,
       UWETableEntity,
     ]),
   ],
   controllers: [
     UWEAuthAhUserIdController,
     UWEAuthAhRoleIdController,
+		UWEExpDebtManagementController,
+		UWEExpDebtPeriodManagementController,
   ],
   providers: [
     UWEInsertService,
     UWESelectService,
     UWEAuthAhUserIdService,
     UWEAuthAhRoleIdService,
+		UWEExpDebtManagementService,
+		UWEExpDebtPeriodManagementService,
   ],
   exports: [
     UWEInsertService,
     UWESelectService,
     UWEAuthAhUserIdService,
     UWEAuthAhRoleIdService,
+		UWEExpDebtManagementService,
+		UWEExpDebtPeriodManagementService,
   ],
 })
 export class AppModule {}

@@ -37,4 +37,35 @@ export class UWEInsertService {
       await this.dataSource.manager.save(entity, generate(payload));
     }
   }
+
+	public async insertWithResponse<T extends ObjectLiteral>(
+    entity: EntityTarget<T>,
+    payload: T | T[]
+  ): Promise<T | T[]> {
+    const now = new Date();
+    const byKeys = Reflect.getMetadata(UWE_GENERATE_BY_KEYS, entity);
+    const dtKeys = Reflect.getMetadata(UWE_GENERATE_DT_KEYS, entity);
+
+    const generate = (item: any) => {
+      return {
+        ...item,
+        uwe_puid: uuidv4(),
+        uwe_timestamp: now,
+        ...(byKeys && {
+          [byKeys.createBy]: item[byKeys.createBy] || 'SYSTEM',
+          [byKeys.modifyBy]: item[byKeys.modifyBy] || 'SYSTEM',
+        }),
+        ...(dtKeys && {
+          [dtKeys.createDt]: now,
+          [dtKeys.modifyDt]: now,
+        }),
+      };
+    };
+
+    if (Array.isArray(payload)) {
+      return await this.dataSource.manager.save(entity, payload.map(item => generate(item)));
+    } else {
+      return await this.dataSource.manager.save(entity, generate(payload));
+    }
+  }
 }
