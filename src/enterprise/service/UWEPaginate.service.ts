@@ -32,13 +32,18 @@ export async function paginateQuery(
     }
   }
 
-  const pageSize = payload.pageSize ? parseInt(payload.pageSize) : 10;
-  const page = payload.page ? parseInt(payload.page) : 1;
-  const offset = (page - 1) * pageSize;
+	const isGetAll = payload.getAll === true || payload.getAll === 'true';
 
-  query += ` LIMIT $${paramIndex} OFFSET $${paramIndex + 1}`;
-  const finalParameters = [...parameters, pageSize, offset];
+	if (!isGetAll) {
+		const pageSize = payload.pageSize ? parseInt(payload.pageSize) : 10;
+		const page = payload.page ? parseInt(payload.page) : 1;
+		const offset = (page - 1) * pageSize;
 
+		query += ` LIMIT $${paramIndex} OFFSET $${paramIndex + 1}`;
+		parameters = [...parameters, pageSize, offset];
+	}
+
+	const finalParameters = isGetAll ? [...parameters] : parameters;
   const [data, countResult] = await Promise.all([
     dataSource.query(query, finalParameters),
     dataSource.query(countQuery, countParameters)
