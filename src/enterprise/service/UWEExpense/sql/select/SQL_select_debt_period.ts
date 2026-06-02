@@ -13,7 +13,9 @@ export const SQL_select_debt_period = `
     I_aliasExpDebtPeriod.debt_due_date,
     I_aliasExpDebtPeriod.debt_status,
 		I_aliasExpDebtPeriod.debt_user_name,
-		I_aliasExpDebtPeriod.debt_puid_management
+		I_aliasExpDebtPeriod.debt_puid_management,
+		I_aliasExpDebtPeriod.debt_puid_approve,
+		I_aliasExpDebtPeriod.debt_puid_io_file
   FROM "UWEEXPENSE".exp_debt_period_management I_aliasExpDebtPeriod
   WHERE 1=1
 `;

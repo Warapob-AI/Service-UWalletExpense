@@ -18,7 +18,8 @@ export const SQL_select_debt = `
     I_aliasExpDebt.debt_status,
 		I_aliasExpDebt.debt_ins_paid,
 		I_aliasExpDebt.debt_ins_total_all,
-		I_aliasExpDebt.debt_user_name
+		I_aliasExpDebt.debt_user_name,
+		I_aliasExpDebt.debt_balance
   FROM "UWEEXPENSE".exp_debt_management I_aliasExpDebt
   WHERE 1=1
 `;

@@ -17,6 +17,8 @@ export class UWEExpDebtManagementService {
 
   public async createDebt(payload: UWEExpDebtManagementEntity): Promise<UWEExpDebtManagementEntity | UWEExpDebtManagementEntity[]> {
     const entity = this.mapper(payload);
+
+		entity.debt_balance = parseFloat((Number(payload.debt_principal!) + Number(payload.debt_fee!)).toFixed(2));
     const result = await this.uweInsertService.insertWithResponse(UWEExpDebtManagementEntity, entity);
     return result ? result : entity;
   }
@@ -37,7 +39,28 @@ export class UWEExpDebtManagementService {
     );
   }
 
-  public async selectDebt(payload: UWETableEntity): Promise<{ data: any[]; total: number }> {
+	public async selectDebt(payload: UWEExpDebtManagementEntity): Promise<{ data: any[]; total: number }> {
+    let query = SQL_select_debt;
+    const parameters: any[] = [];
+    let paramIndex = 1;
+
+		if (payload.uwe_puid) {
+			query += ` AND ${this.I_aliasExpDebt}.${UWEExpDebtManagementEntity.UWE_PUID} = $${paramIndex}`;
+			parameters.push(payload.uwe_puid);
+			paramIndex++;
+		}
+
+    return await paginateQuery(
+      this.dataSource,
+      query,
+      parameters,
+      paramIndex,
+      payload,
+      (column) => this.getOrderByColumn(column)
+    );
+  }
+
+  public async selectForTable(payload: UWETableEntity): Promise<{ data: any[]; total: number }> {
     let query = SQL_select_debt;
     const parameters: any[] = [];
     let paramIndex = 1;
@@ -96,10 +119,11 @@ export class UWEExpDebtManagementService {
     entity.debt_end_date      = payload.debt_end_date;
     entity.debt_ins_total     = payload.debt_ins_total;
     entity.debt_ins_amt       = payload.debt_ins_amt;
-    entity.debt_status        = payload.debt_status || 'A';
+    entity.debt_status        = payload.debt_status || 'P';
 		entity.debt_ins_paid      = payload.debt_ins_paid;
-		entity.debt_ins_total_all  = payload.debt_ins_total_all;
+		entity.debt_ins_total_all = payload.debt_ins_total_all;
 		entity.debt_user_name     = payload.debt_user_name;
+		entity.debt_balance       = payload.debt_balance;
     return entity;
   }
 

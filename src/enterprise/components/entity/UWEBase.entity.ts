@@ -2,11 +2,14 @@ import { PrimaryColumn, Column, BeforeInsert } from 'typeorm';
 import { v4 as uuidv4 } from 'uuid';
 
 export abstract class UWEBaseEntity {
+	public static readonly UWE_PUID      = 'uwe_puid';
+  public static readonly UWE_TIMESTAMP      = 'uwe_timestamp';
+
   @PrimaryColumn({ name: 'uwe_puid' })
-  uwe_puid!: string;
+  public uwe_puid!: string;
 
   @Column({ name: 'uwe_timestamp', type: 'timestamp' })
-  uwe_timestamp!: Date;
+  public uwe_timestamp!: Date;
 
   @BeforeInsert()
   generateDefaults() {

@@ -26,8 +26,13 @@ export class UWEExpDebtManagementController {
   }
 
   @Post('select-debt')
-  public async selectDebt(@Body() body: UWETableEntity) {
+  public async selectDebt(@Body() body: UWEExpDebtManagementEntity) {
     return this.debtService.selectDebt(body);
+  }
+	
+  @Post('select-for-table-debt-management')
+  public async selectForTable(@Body() body: UWETableEntity) {
+    return this.debtService.selectForTable(body);
   }
 	
 }
